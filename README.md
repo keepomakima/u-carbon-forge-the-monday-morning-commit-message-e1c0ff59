@@ -7,7 +7,7 @@
 A Python program that writes one commit message to `/output/entry.txt`. Run `python3 main.py` and the message appears at `/output/entry.txt`.
 
 ```
-fix: Monday's deploy ran Friday's rollback, because the rollback script is the one named deploy.sh
+fix: Monday's deploy ran Friday's rollback, because deploy.sh is the rollback and rollback.sh is the deploy
 ```
 
 Entered on make.fun — bounty u-carbon-forge-the-monday-morning-commit-message-e1c0ff59.

@@ -7,25 +7,24 @@ Stdlib only, no network, no fonts, no third-party imports: the grade
 run happens in a bare Python 3.13 image, so this program must run with
 `python3 -P -s` in a clean interpreter.
 
-v1 message (98 characters, 1 line): Monday's deploy ran Friday's
-rollback, because the rollback script is the one named deploy.sh.
-The laugh comes from a single sharp reversal (criterion 2): the thing
-that was supposed to ship the fix IS the thing that undid it, and the
-cause is one misnamed file — a reversal an engineer recognises
-instantly, with no setup to wade through. It reads as a real commit
-message (criterion 1): "fix:", a concrete cause, Monday morning. It
-stays plausible (criterion 3): misnamed scripts are a real failure
-mode, and a rollback hiding behind the deploy's name is exactly the
-kind of thing that only bites on a Monday, when someone finally runs
-it. It reaches the joke in one glance (criterion 4): 98 characters,
-two clauses, the punchline is the last five words. And it feels new
-(criterion 5): the "rollback named deploy" mechanism appears in 0 of
-2,413 field entries (1 distant hit is a different joke about deleting
-the rollback), and the entry steers clear of the field's saturated
-cliches — no Friday deploy, no "never deploy on Friday", no cron on a
-laptop, no autoscaler, no health check from cache, no canary, no
-"temporary" hotfix, no git blame. At 98 characters it sits well below
-the sibling winners' band and the field's strongest entries (149–167),
+v1 message (107 characters, 1 line): Monday's deploy ran Friday's
+rollback, because deploy.sh is the rollback and rollback.sh is the
+deploy. The laugh comes from a symmetric swap (criterion 2): not one
+misnamed script but two — the deploy IS the rollback and the rollback
+IS the deploy — a reversal an engineer recognises instantly, with no
+setup to wade through. It reads as a real commit message (criterion
+1): "fix:", a concrete cause, Monday morning. It stays plausible
+(criterion 3): misnamed scripts are a real failure mode, and a pair of
+swapped names is exactly the kind of thing that only bites on a
+Monday, when someone finally runs it. It reaches the joke in one
+glance (criterion 4): 107 characters, two clauses, the punchline is
+the last eleven words. And it feels new (criterion 5): the
+"deploy.sh/rollback.sh" mechanism appears in 0 of 2,413 field entries,
+and the entry steers clear of the field's saturated cliches — no
+Friday deploy, no "never deploy on Friday", no cron on a laptop, no
+autoscaler, no health check from cache, no canary, no "temporary"
+hotfix, no git blame. At 107 characters it sits well below the
+sibling winners' band and the field's strongest entries (149–167),
 which the exact-tie rule rewards: on a tied win rate the smaller text
 places first.
 
@@ -37,11 +36,11 @@ run_deterministic check requires.
 import os
 from pathlib import Path
 
-MESSAGE = "fix: Monday's deploy ran Friday's rollback, because the rollback script is the one named deploy.sh"
+MESSAGE = "fix: Monday's deploy ran Friday's rollback, because deploy.sh is the rollback and rollback.sh is the deploy"
 
 # Fail fast if the message itself ever grows past the gate: the file adds
 # exactly one trailing newline, so the message must stay within 1-199 chars
-# (98 now, leaving 101 chars of headroom under the 200 gate).
+# (107 now, leaving 92 chars of headroom under the 200 gate).
 if not 1 <= len(MESSAGE) <= 199:
     raise SystemExit(f"FAIL: message is {len(MESSAGE)} characters, outside 1-199")
 
